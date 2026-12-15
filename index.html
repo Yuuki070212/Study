@@ -5,73 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DocLingo — AI学習＆資料別復習スタジオ</title>
 
-  <!-- iOS / Android ホーム画面追加（PWA全画面＆専用アイコン）設定 -->
+  <!-- iOS / Android ホーム画面追加（PWA全画面＆シック専用アイコン）設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DocLingo" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#18181b" />
+  <meta name="theme-color" content="#0f1115" />
 
   <script>
-    // 512x512の高解像度モノトーン・アプリアイコンを動的生成してiOS/Androidのホーム画面アイコンに登録
-    (function generateAppIcon() {
+    // 512x512のシックで高級感あるモノトーン・プラチナアイコンを自動生成して登録
+    (function generateChicAppIcon() {
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
 
-        // 背景：洗練されたダークスレート・グラデーション
+        // 背景：マット・オブシディアン〜ディープチャコールの縦グラデーション
         const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
-        bgGrad.addColorStop(0, '#18181b');
-        bgGrad.addColorStop(1, '#27272a');
+        bgGrad.addColorStop(0, '#0F1115');
+        bgGrad.addColorStop(0.55, '#161922');
+        bgGrad.addColorStop(1, '#1E222D');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 512, 512);
 
-        // 微細な内枠ライン
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(24, 24, 464, 464);
-
-        // 背面ドキュメントカード（レイヤー表現）
-        ctx.save();
-        ctx.translate(256, 256);
-        ctx.rotate(-0.08);
-        ctx.fillStyle = '#3f3f46';
+        // 微細なプラチナ・ヘアライン内枠
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.14)';
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.roundRect(-118, -138, 220, 268, 28);
+        ctx.roundRect(26, 26, 460, 460, 92);
+        ctx.stroke();
+
+        // 中央背面のわずかなアンビエント光沢
+        const glow = ctx.createRadialGradient(256, 210, 10, 256, 220, 210);
+        glow.addColorStop(0, 'rgba(226, 232, 240, 0.08)');
+        glow.addColorStop(1, 'rgba(226, 232, 240, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // 幾何学エンブレム：斜めに重なるスモークガラス風カード
+        ctx.save();
+        ctx.translate(256, 225);
+        ctx.rotate(-0.07);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.18)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-96, -112, 184, 214, 24);
         ctx.fill();
+        ctx.stroke();
         ctx.restore();
 
-        // 前面ドキュメントカード（オフホワイト）
-        ctx.fillStyle = '#f4f4f5';
+        // 前面メインエンブレム：ブラッシュド・プラチナの折りたたみドキュメント
+        const docGrad = ctx.createLinearGradient(166, 108, 356, 336);
+        docGrad.addColorStop(0, '#F8FAFC');
+        docGrad.addColorStop(0.6, '#E2E8F0');
+        docGrad.addColorStop(1, '#CBD5E1');
+        ctx.fillStyle = docGrad;
         ctx.beginPath();
-        ctx.roundRect(148, 122, 224, 272, 28);
+        ctx.roundRect(166, 108, 184, 214, 26);
         ctx.fill();
 
-        // ドキュメント内のミニマルなテキストライン
-        ctx.fillStyle = '#a1a1aa';
+        // ドキュメント内のミニマルなライン（シャンパン・スレート）
+        ctx.fillStyle = '#64748B';
         ctx.beginPath();
-        ctx.roundRect(184, 174, 110, 14, 7);
-        ctx.roundRect(184, 208, 152, 14, 7);
-        ctx.roundRect(184, 242, 128, 14, 7);
+        ctx.roundRect(198, 154, 78, 10, 5);
+        ctx.roundRect(198, 180, 120, 10, 5);
+        ctx.roundRect(198, 206, 98, 10, 5);
         ctx.fill();
 
-        // 右下のアクセントバッジ＆チェックマーク
-        ctx.fillStyle = '#18181b';
+        // 右下の精密チェックメダル（ディープオブシディアン＋プラチナリング）
+        ctx.fillStyle = '#0F1115';
         ctx.beginPath();
-        ctx.arc(336, 344, 54, 0, Math.PI * 2);
+        ctx.arc(328, 294, 46, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = '#f4f4f5';
-        ctx.lineWidth = 10;
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(328, 294, 41, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // シャープなチェックマーク
+        ctx.strokeStyle = '#F8FAFC';
+        ctx.lineWidth = 8.5;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(314, 344);
-        ctx.lineTo(330, 360);
-        ctx.lineTo(360, 328);
+        ctx.moveTo(310, 294);
+        ctx.lineTo(323, 307);
+        ctx.lineTo(347, 281);
         ctx.stroke();
+
+        // 下部の洗練されたブランドタイポグラフィ
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.letterSpacing = '3px';
+        ctx.fillText('DOCLINGO', 256, 408);
+
+        // 微細なアクセントドットライン
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.45)';
+        ctx.beginPath();
+        ctx.arc(256, 434, 3, 0, Math.PI * 2);
+        ctx.fill();
 
         const dataUrl = canvas.toDataURL('image/png');
 
@@ -85,9 +122,7 @@
         favicon.type = 'image/png';
         favicon.href = dataUrl;
         document.head.appendChild(favicon);
-      } catch (e) {
-        // Fallback silently
-      }
+      } catch (e) {}
     })();
   </script>
 
@@ -101,36 +136,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
   <style>
-    /* 1. モノクロライト（白黒ベースのミニマルデザイン） */
-    :root, [data-palette="monochrome"] {
-      --bg-app: #f4f4f5;
-      --bg-card: #ffffff;
-      --bg-subtle: #e4e4e7;
-      --text-main: #18181b;
-      --text-muted: #71717a;
-      --border-color: rgba(24, 24, 27, 0.1);
-      --accent: #18181b;
-      --accent-fg: #fafafa;
-      --accent-soft: rgba(24, 24, 27, 0.08);
-      --accent-ring: rgba(24, 24, 27, 0.25);
-    }
-
-    /* 2. スレートダーク（洗練された暗色モノトーン） */
-    [data-palette="obsidian"] {
-      --bg-app: #09090b;
-      --bg-card: #18181b;
-      --bg-subtle: #27272a;
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --border-color: rgba(255, 255, 255, 0.1);
-      --accent: #e4e4e7;
-      --accent-fg: #09090b;
-      --accent-soft: rgba(244, 244, 245, 0.12);
-      --accent-ring: rgba(244, 244, 245, 0.25);
-    }
-
-    /* 3. ロイヤルブルー（鮮やかな知的な青） */
-    [data-palette="royal-blue"] {
+    /* 1. ロイヤルブルー（鮮やかな知的な青） */
+    :root, [data-palette="royal-blue"] {
       --bg-app: #eff6ff;
       --bg-card: #ffffff;
       --bg-subtle: #dbeafe;
@@ -138,12 +145,13 @@
       --text-muted: #475569;
       --border-color: rgba(37, 99, 235, 0.14);
       --accent: #2563eb;
+      --accent-dark: #1d4ed8;
       --accent-fg: #ffffff;
       --accent-soft: rgba(37, 99, 235, 0.1);
       --accent-ring: rgba(37, 99, 235, 0.28);
     }
 
-    /* 4. ミッドナイトネイビー（落ち着いた深い濃紺） */
+    /* 2. ミッドナイトネイビー（落ち着いた深い濃紺） */
     [data-palette="midnight-navy"] {
       --bg-app: #0b1120;
       --bg-card: #131c31;
@@ -152,12 +160,28 @@
       --text-muted: #94a3b8;
       --border-color: rgba(148, 163, 184, 0.16);
       --accent: #38bdf8;
+      --accent-dark: #0284c7;
       --accent-fg: #082f49;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --accent-ring: rgba(56, 189, 248, 0.3);
     }
 
-    /* 5. セージグリーン（目に優しい落ち着いた緑） */
+    /* 3. スレートダーク（シックな暗色モノトーン） */
+    [data-palette="obsidian"] {
+      --bg-app: #09090b;
+      --bg-card: #18181b;
+      --bg-subtle: #27272a;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --accent: #e4e4e7;
+      --accent-dark: #a1a1aa;
+      --accent-fg: #09090b;
+      --accent-soft: rgba(244, 244, 245, 0.12);
+      --accent-ring: rgba(244, 244, 245, 0.25);
+    }
+
+    /* 4. セージグリーン（目に優しい落ち着いた緑） */
     [data-palette="sage"] {
       --bg-app: #eff2f0;
       --bg-card: #ffffff;
@@ -166,9 +190,25 @@
       --text-muted: #5c6b63;
       --border-color: rgba(28, 38, 33, 0.1);
       --accent: #2f483c;
+      --accent-dark: #1e3128;
       --accent-fg: #ffffff;
       --accent-soft: rgba(47, 72, 60, 0.1);
       --accent-ring: rgba(47, 72, 60, 0.25);
+    }
+
+    /* 5. モノクロライト（白黒ミニマル） */
+    [data-palette="monochrome"] {
+      --bg-app: #f4f4f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #e4e4e7;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --border-color: rgba(24, 24, 27, 0.1);
+      --accent: #18181b;
+      --accent-dark: #09090b;
+      --accent-fg: #fafafa;
+      --accent-soft: rgba(24, 24, 27, 0.08);
+      --accent-ring: rgba(24, 24, 27, 0.25);
     }
 
     /* 6. ウォームアンバー（温かみのあるブラウン系） */
@@ -180,6 +220,7 @@
       --text-muted: #78695a;
       --border-color: rgba(120, 80, 40, 0.12);
       --accent: #9a5b13;
+      --accent-dark: #78350f;
       --accent-fg: #fffbeb;
       --accent-soft: rgba(154, 91, 19, 0.1);
       --accent-ring: rgba(154, 91, 19, 0.25);
@@ -229,16 +270,66 @@
       color: var(--text-main);
     }
 
-    .accent-ring-card {
-      box-shadow: 0 0 0 2px var(--accent-ring), 0 8px 24px -6px rgba(0, 0, 0, 0.1);
-    }
-
     .accent-selected-border {
       border-color: var(--accent) !important;
     }
 
     .nowrap {
       white-space: nowrap;
+    }
+
+    /* Duolingo風 立体3Dステージノード */
+    .duo-node-btn {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+    }
+    .duo-node-active {
+      box-shadow: 0 6px 0 var(--accent-dark), 0 12px 24px -4px var(--accent-ring);
+    }
+    .duo-node-active:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--accent-dark), 0 4px 10px -2px var(--accent-ring);
+    }
+    .duo-node-cleared {
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #b45309, 0 10px 20px -4px rgba(245, 158, 11, 0.35);
+    }
+    .duo-node-cleared:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b45309;
+    }
+    .duo-node-locked {
+      box-shadow: 0 5px 0 rgba(100, 116, 139, 0.25);
+    }
+    .duo-node-locked:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(100, 116, 139, 0.25);
+    }
+
+    @keyframes floatBeacon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .beacon-bounce {
+      animation: floatBeacon 1.6s ease-in-out infinite;
+    }
+
+    @keyframes unlockPop {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .unlock-burst {
+      animation: unlockPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes comboPop {
+      0% { transform: scale(0.7) translateY(6px); opacity: 0; }
+      65% { transform: scale(1.08) translateY(0); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .combo-badge-anim {
+      animation: comboPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     /* 赤シート暗記マスク */
@@ -284,23 +375,26 @@
 </head>
 <body data-palette="royal-blue">
 
+  <!-- 紙吹雪エフェクト用フルスクリーンキャンバス -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-[100] pointer-events-none hidden"></canvas>
+
   <!-- =====================================================================
        トップヘッダー（重なりゼロ・スリム構成）
        ===================================================================== -->
   <header class="sticky top-0 z-40 backdrop-blur-md border-b app-border" style="background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- 左：ロゴ & 科目切替 -->
+      <!-- 左：シックロゴ & 科目切替 -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl accent-btn flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-2xl bg-zinc-950 text-slate-100 border border-slate-300/20 flex items-center justify-center shrink-0 shadow-xs">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="9 14 11 16 15 12"/>
           </svg>
         </div>
         <span class="font-extrabold tracking-tight text-base hidden sm:inline nowrap">DocLingo</span>
 
         <button id="btn-open-theme-modal" type="button"
-          class="flex items-center gap-2 px-3.5 py-1.5 rounded-full app-subtle text-xs sm:text-sm font-extrabold hover:opacity-85 transition cursor-pointer max-w-[180px] sm:max-w-[230px]">
+          class="flex items-center gap-2 px-3.5 py-1.5 rounded-full app-subtle text-xs sm:text-sm font-extrabold hover:opacity-85 transition cursor-pointer max-w-[175px] sm:max-w-[220px]">
           <span id="header-theme-name" class="truncate">英語・TOEIC</span>
           <svg class="w-3.5 h-3.5 app-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <polyline points="6 9 12 15 18 9"/>
@@ -320,8 +414,22 @@
         <span id="goal-ratio-label" class="text-xs font-extrabold nowrap shrink-0">9.4割達成</span>
       </div>
 
-      <!-- 右：ガイド & 設定・保存 -->
-      <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
+      <!-- 右：効果音トグル & ガイド & 設定・保存 -->
+      <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-toggle-sound" type="button" title="効果音オン/オフ"
+          class="p-2 rounded-full app-subtle hover:opacity-85 transition cursor-pointer shrink-0">
+          <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden app-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
         <button id="btn-start-tutorial" type="button"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold app-subtle hover:opacity-85 transition cursor-pointer nowrap">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
@@ -349,16 +457,56 @@
     <!-- ==================== TAB 1: マップ学習 ==================== -->
     <section id="view-map" class="space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- 左カラム：S字学習ロードマップ -->
+        <!-- 左カラム：Duolingo風 立体S字学習ロードマップ -->
         <div id="map-roadmap-card" class="lg:col-span-7 app-card p-6 sm:p-8">
-          <div class="flex items-center justify-between gap-3 mb-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <h2 id="map-title" class="text-lg sm:text-xl font-extrabold truncate">英語・TOEIC 学習マップ</h2>
             <span id="map-clear-badge" class="px-3.5 py-1 rounded-full text-xs font-extrabold accent-soft-pill nowrap shrink-0">
               1 / 2 クリア
             </span>
           </div>
 
-          <div id="map-nodes-container" class="relative flex flex-col items-center py-2 space-y-7"></div>
+          <!-- 達成感ステータスバー（ランク・XP・連続クリア） -->
+          <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl app-subtle/55 border app-border mb-8">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold app-muted nowrap">ランク</div>
+                <div id="stat-rank-label" class="text-xs sm:text-sm font-extrabold truncate">ビギナー</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl accent-soft-pill flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold app-muted nowrap">獲得XP</div>
+                <div id="stat-xp-label" class="text-xs sm:text-sm font-extrabold nowrap">120 XP</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.5 2c-5.621 0-10.211 4.443-10.475 10h-3.025l4.5 5.917 4.5-5.917h-2.975c.26-3.902 3.508-7 7.475-7 4.136 0 7.5 3.364 7.5 7.5s-3.364 7.5-7.5 7.5c-2.381 0-4.502-1.119-5.876-2.854l-1.847 2.449c1.919 2.088 4.664 3.405 7.723 3.405 5.798 0 10.5-4.702 10.5-10.5s-4.702-10.5-10.5-10.5z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold app-muted nowrap">連続達成</div>
+                <div id="stat-streak-label" class="text-xs sm:text-sm font-extrabold nowrap">1 回</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- S字コースノード一覧 -->
+          <div id="map-nodes-container" class="relative flex flex-col items-center py-2 space-y-10"></div>
         </div>
 
         <!-- 右カラム：新しいステージを作成 -->
@@ -767,10 +915,10 @@
       'use strict';
 
       const PALETTE_LIST = [
-        { id: 'obsidian', label: 'スレートダーク', desc: '暗色モノトーン', swatch: '#18181b', ring: '#52525b' },
+        { id: 'obsidian', label: 'スレートダーク', desc: 'シックな暗色モノトーン', swatch: '#18181b', ring: '#71717a' },
         { id: 'royal-blue', label: 'ロイヤルブルー', desc: '鮮やかな知的な青', swatch: '#2563eb', ring: '#93c5fd' },
-        { id: 'midnight-navy', label: 'ミッドナイトネイビー', desc: '落ち着いた濃紺', swatch: '#0b1120', ring: '#38bdf8' },
-        { id: 'sage', label: 'セージグリーン', desc: '目に優しい緑', swatch: '#2f483c', ring: '#86efac' },
+        { id: 'midnight-navy', label: 'ミッドナイトネイビー', desc: '落ち着いた深い濃紺', swatch: '#0b1120', ring: '#38bdf8' },
+        { id: 'sage', label: 'セージグリーン', desc: '目に優しい落ち着いた緑', swatch: '#2f483c', ring: '#86efac' },
         { id: 'monochrome', label: 'モノクロライト', desc: '白黒ミニマル', swatch: '#f4f4f5', ring: '#18181b' },
         { id: 'sand', label: 'ウォームアンバー', desc: '温かみのある茶系', swatch: '#9a5b13', ring: '#fcd34d' }
       ];
@@ -798,6 +946,7 @@
       const INITIAL_DATA = {
         activeThemeId: 'theme-english',
         palette: 'royal-blue',
+        soundEnabled: true,
         lastBackupAt: null,
         geminiApiKey: '',
         themes: [
@@ -805,6 +954,8 @@
             id: 'theme-english',
             name: '英語・TOEIC',
             targetScore: 80,
+            xp: 120,
+            streak: 1,
             stages: [
               { id: 'st-en-1', title: 'ビジネスメール＆重要語彙', completed: true, bestScore: 100 },
               { id: 'st-en-2', title: '前置詞と接続詞の識別', completed: false, bestScore: 0 }
@@ -814,7 +965,7 @@
                 id: 'doc-en-init-1',
                 title: 'TOEICビジネス実務表現ノート',
                 fileType: 'TEXT',
-                createdAt: '2026/12/15',
+                createdAt: '2026/12/16',
                 highlights: ['subject to approval', 'in compliance with ~', 'expedite'],
                 content: SAMPLES.english.content,
                 questionIds: ['q-en-1', 'q-en-2', 'q-en-3', 'q-en-4']
@@ -942,6 +1093,8 @@
             id: 'theme-boki',
             name: '日商簿記・会計',
             targetScore: 70,
+            xp: 0,
+            streak: 0,
             stages: [
               { id: 'st-bk-1', title: '財務三表と利益段階の構造', completed: false, bestScore: 0 }
             ],
@@ -950,7 +1103,7 @@
                 id: 'doc-bk-init-1',
                 title: '企業会計・財務諸表の基礎規定',
                 fileType: 'TEXT',
-                createdAt: '2026/12/15',
+                createdAt: '2026/12/16',
                 highlights: ['貸借対照表', '損益計算書', '営業利益', '黒字倒産'],
                 content: SAMPLES.japanese.content,
                 questionIds: ['q-bk-1']
@@ -993,8 +1146,8 @@
         ]
       };
 
-      const STORAGE_KEY = 'doclingo_studio_v13';
-      const TUTORIAL_FLAG_KEY = 'doclingo_tut_seen_v13';
+      const STORAGE_KEY = 'doclingo_studio_v14';
+      const TUTORIAL_FLAG_KEY = 'doclingo_tut_seen_v14';
 
       let state = loadState();
       let activeTab = 'map';
@@ -1006,6 +1159,7 @@
       let tutorialStep = 0;
       let activeQuiz = null;
       let quizTimerId = null;
+      let newlyUnlockedStageId = null;
 
       let pendingUpload = {
         fileType: 'TEXT',
@@ -1016,11 +1170,120 @@
       let chatMessages = [
         {
           role: 'assistant',
-          text: 'ロイヤルブルーやミッドナイトネイビーなど6種類のテーマカラーに対応しました。右上の「設定・保存」からいつでも切り替えられます。',
+          text: 'シックな専用アイコンと、ステージクリア時の達成感演出（立体S字マス・連続正解コンボ・紙吹雪・ファンファーレ効果音）を追加しました。',
           navTab: null,
           navLabel: null
         }
       ];
+
+      // =========================================================================
+      // Web Audio API 効果音エンジン（外部音声URL不要）
+      // =========================================================================
+      let audioCtx = null;
+      function playSound(type) {
+        if (state.soundEnabled === false) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          if (type === 'correct') {
+            // 軽快な2音チャイム（C5 -> E5）
+            [523.25, 659.25].forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.09);
+              gain.gain.setValueAtTime(0.14, now + i * 0.09);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + i * 0.09);
+              osc.stop(now + i * 0.09 + 0.3);
+            });
+          } else if (type === 'wrong') {
+            // 柔らかい低めトーン
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.26);
+          } else if (type === 'clear') {
+            // 達成ファンファーレ（C5 -> E5 -> G5 -> C6）
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + i * 0.1);
+              gain.gain.setValueAtTime(0.16, now + i * 0.1);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.45);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + i * 0.1);
+              osc.stop(now + i * 0.1 + 0.48);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 紙吹雪（コンフェッティ）祝福アニメーション
+      // =========================================================================
+      function triggerConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        canvas.classList.remove('hidden');
+
+        const colors = ['#2563eb', '#f59e0b', '#10b981', '#ec4899', '#8b5cf6', '#38bdf8'];
+        const particles = Array.from({ length: 85 }, () => ({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 7 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12
+        }));
+
+        let frame = 0;
+        function animateConfetti() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.36;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          frame++;
+          if (frame < 110) {
+            requestAnimationFrame(animateConfetti);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.classList.add('hidden');
+          }
+        }
+        requestAnimationFrame(animateConfetti);
+      }
 
       function loadState() {
         try {
@@ -1035,6 +1298,8 @@
                 if (!Array.isArray(t.questions)) t.questions = [];
                 if (!Array.isArray(t.pastExams)) t.pastExams = [];
                 if (!Array.isArray(t.mockExams)) t.mockExams = [];
+                if (typeof t.xp !== 'number') t.xp = 0;
+                if (typeof t.streak !== 'number') t.streak = 0;
               });
               return parsed;
             }
@@ -1051,6 +1316,14 @@
 
       function getTheme() {
         return state.themes.find(t => t.id === state.activeThemeId) || state.themes[0];
+      }
+
+      function getRankName(xp) {
+        if (xp >= 1000) return 'グランドマスター';
+        if (xp >= 500) return 'エキスパート';
+        if (xp >= 250) return 'スカラー';
+        if (xp >= 100) return 'チャレンジャー';
+        return 'ビギナー';
       }
 
       function escapeHtml(str) {
@@ -1073,16 +1346,9 @@
         const paletteId = state.palette || 'royal-blue';
         document.body.setAttribute('data-palette', paletteId);
 
-        const themeColorMap = {
-          'obsidian': '#09090b',
-          'royal-blue': '#2563eb',
-          'midnight-navy': '#0b1120',
-          'sage': '#2f483c',
-          'monochrome': '#18181b',
-          'sand': '#9a5b13'
-        };
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', themeColorMap[paletteId] || '#2563eb');
+        const soundOn = state.soundEnabled !== false;
+        document.getElementById('icon-sound-on')?.classList.toggle('hidden', !soundOn);
+        document.getElementById('icon-sound-off')?.classList.toggle('hidden', soundOn);
       }
 
       function renderHeader() {
@@ -1146,7 +1412,7 @@
 
         const safePayload = {
           app: 'DocLingo',
-          version: 13,
+          version: 14,
           exportedAt: now.toISOString(),
           activeThemeId: state.activeThemeId,
           palette: state.palette,
@@ -1184,6 +1450,8 @@
             if (!Array.isArray(t.questions)) t.questions = [];
             if (!Array.isArray(t.pastExams)) t.pastExams = [];
             if (!Array.isArray(t.mockExams)) t.mockExams = [];
+            if (typeof t.xp !== 'number') t.xp = 0;
+            if (typeof t.streak !== 'number') t.streak = 0;
           });
 
           state.themes = parsed.themes;
@@ -1248,13 +1516,18 @@
       }
 
       // =========================================================================
-      // マップ学習描画
+      // Duolingo風 立体S字マップ学習描画
       // =========================================================================
       function renderMapView() {
         const theme = getTheme();
         document.getElementById('map-title').textContent = `${theme.name} 学習マップ`;
         const cleared = theme.stages.filter(s => s.completed).length;
         document.getElementById('map-clear-badge').textContent = `${cleared} / ${theme.stages.length} クリア`;
+
+        const xp = theme.xp || 0;
+        document.getElementById('stat-rank-label').textContent = getRankName(xp);
+        document.getElementById('stat-xp-label').textContent = `${xp} XP`;
+        document.getElementById('stat-streak-label').textContent = `${theme.streak || 0} 回`;
 
         const container = document.getElementById('map-nodes-container');
         if (!theme.stages.length) {
@@ -1265,51 +1538,60 @@
         container.innerHTML = theme.stages.map((st, idx) => {
           const stageQs = theme.questions.filter(q => q.stageId === st.id);
           const count = stageQs.length || Math.min(4, theme.questions.length);
-          const waveOffset = idx % 3 === 1 ? 'sm:-translate-x-6' : idx % 3 === 2 ? 'sm:translate-x-6' : '';
-          const isFirstUnfinished = !st.completed && theme.stages.slice(0, idx).every(prev => prev.completed);
+          const waveOffset = idx % 3 === 1 ? '-translate-x-7 sm:-translate-x-10' : idx % 3 === 2 ? 'translate-x-7 sm:translate-x-10' : '';
+          const isCurrent = !st.completed && theme.stages.slice(0, idx).every(prev => prev.completed);
+          const isUnlocked = st.completed || isCurrent;
+          const isJustUnlocked = newlyUnlockedStageId === st.id;
+
+          let circleClass = 'app-subtle app-muted duo-node-locked';
+          if (st.completed) {
+            circleClass = 'duo-node-cleared';
+          } else if (isCurrent) {
+            circleClass = 'accent-btn duo-node-active';
+          }
 
           return `
-            <div class="w-full max-w-md ${waveOffset} relative">
-              ${idx < theme.stages.length - 1 ? `<div class="hidden sm:block absolute left-1/2 -bottom-7 w-0.5 h-7 app-subtle -translate-x-1/2"></div>` : ''}
-              <button type="button" data-action="start-stage" data-stage-id="${st.id}"
-                class="w-full text-left p-4 sm:p-5 rounded-[22px] border transition cursor-pointer flex items-center justify-between gap-4 ${
-                  st.completed
-                    ? 'app-subtle/40 border-emerald-500/40'
-                    : isFirstUnfinished
-                      ? 'app-card accent-ring-card'
-                      : 'app-subtle/30 app-border'
-                }">
-                <div class="flex items-center gap-4 min-w-0">
-                  <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 font-extrabold text-sm ${
-                    st.completed ? 'bg-emerald-600 text-white' : 'accent-btn'
-                  }">
-                    ${st.completed
-                      ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`
-                      : `<span>${idx + 1}</span>`}
-                  </div>
-                  <div class="min-w-0 space-y-1">
-                    <div class="flex items-center gap-2">
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold nowrap ${
-                        st.completed
-                          ? 'bg-emerald-500/15 text-emerald-700'
-                          : isFirstUnfinished
-                            ? 'accent-btn'
-                            : 'app-subtle app-muted'
-                      }">
-                        ${st.completed ? `達成 ${st.bestScore}%` : isFirstUnfinished ? 'START' : '演習可能'}
-                      </span>
-                      <span class="text-xs font-bold app-muted nowrap">${count}問</span>
-                    </div>
-                    <h4 class="text-sm sm:text-base font-extrabold truncate">${escapeHtml(st.title)}</h4>
-                  </div>
+            <div class="relative flex flex-col items-center ${waveOffset} ${isJustUnlocked ? 'unlock-burst' : ''}">
+              ${idx < theme.stages.length - 1
+                ? `<div class="absolute top-16 w-1 h-11 rounded-full ${st.completed ? 'bg-amber-400/60' : 'app-subtle'}"></div>`
+                : ''}
+
+              ${isCurrent ? `
+                <div class="mb-2 px-3 py-1 rounded-full text-[11px] font-extrabold accent-btn shadow-md beacon-bounce nowrap">
+                  START
                 </div>
-                <svg class="w-5 h-5 app-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                  <polyline points="9 18 15 12 9 6"/>
-                </svg>
+              ` : ''}
+
+              <button type="button" data-action="start-stage" data-stage-id="${st.id}"
+                class="duo-node-btn relative z-10 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center cursor-pointer ${circleClass}">
+                ${st.completed ? `
+                  <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                  </svg>
+                ` : isUnlocked ? `
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                ` : `
+                  <svg class="w-6 h-6 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                `}
+              </button>
+
+              <button type="button" data-action="start-stage" data-stage-id="${st.id}"
+                class="mt-2.5 px-3.5 py-1.5 rounded-2xl app-card border app-border text-center max-w-[220px] hover:opacity-85 transition cursor-pointer shadow-xs">
+                <div class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(st.title)}</div>
+                <div class="text-[11px] font-bold app-muted nowrap">
+                  ${st.completed ? `達成 ${st.bestScore}% • ${count}問` : `${count}問の演習`}
+                </div>
               </button>
             </div>
           `;
         }).join('');
+
+        newlyUnlockedStageId = null;
       }
 
       // =========================================================================
@@ -2120,7 +2402,7 @@
       }
 
       // =========================================================================
-      // 統合「設定・保存」モーダル（6種テーマカラー・バックアップ復元・APIキー）
+      // 統合「設定・保存」モーダル
       // =========================================================================
       function openUnifiedSettingsModal() {
         const hasKey = Boolean((state.geminiApiKey || '').trim());
@@ -2166,7 +2448,7 @@
               </div>
             </div>
 
-            <!-- 2. 学習データのバックアップと復元（消失防止） -->
+            <!-- 2. 学習データのバックアップと復元 -->
             <div class="p-4 sm:p-5 rounded-[20px] app-subtle/45 border app-border space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs sm:text-sm font-extrabold">学習データのバックアップ・復元</span>
@@ -2309,7 +2591,7 @@
           };
         }
         return {
-          text: '下のタブから各機能へ移動できます：\n・「マップ」：資料取込・赤字優先＆大量作問\n・「予習・復習」：赤シート暗記＆おかわり復習\n・「一問一答」：フラッシュカード＆誤り編集\n・「マイ問題集」：弱点・マーク問題の厳選テスト',
+          text: '下のタブから各機能へ移動できます：\n・「マップ」：立体S字コース進捗＆資料取込\n・「予習・復習」：赤シート暗記＆おかわり復習\n・「一問一答」：フラッシュカード＆誤り編集\n・「マイ問題集」：弱点・マーク問題の厳選テスト',
           navTab: 'map',
           navLabel: 'マップを開く'
         };
@@ -2370,7 +2652,7 @@
           tab: 'map',
           highlightId: 'btn-generate-stage',
           title: '2. 問題数を選んでステージ＆予習カード生成',
-          desc: 'ボタンを押すと、重要箇所を優先した問題群と赤シート予習カードが自動作成されます。',
+          desc: 'ボタンを押すと、立体S字コースに新しいマスが追加され、予習カードも自動作成されます。',
           renderInteractive: () => `
             <button type="button" data-action="tut-run-generate"
               class="w-full py-3 px-4 rounded-full text-xs font-extrabold accent-btn hover:opacity-90 transition cursor-pointer nowrap">
@@ -2445,7 +2727,7 @@
       }
 
       // =========================================================================
-      // 汎用モーダル＆演習システム
+      // 汎用モーダル＆演習システム（コンボ＆クリア祝福演出付き）
       // =========================================================================
       function openModal(html) {
         document.getElementById('app-modal-panel').innerHTML = html;
@@ -2473,6 +2755,8 @@
           selectedChoice: null,
           revealed: false,
           hearts: 3,
+          combo: 0,
+          maxCombo: 0,
           answers: new Array(questions.length).fill(null),
           flags: new Array(questions.length).fill(false),
           eliminated: questions.map(() => [false, false, false, false]),
@@ -2514,12 +2798,25 @@
 
         const score = Math.round((correct / activeQuiz.questions.length) * 100);
         const passed = score >= (theme.targetScore || 80);
+        const earnedXp = correct * 25 + (passed ? 50 : 10) + (activeQuiz.maxCombo * 10);
+
+        theme.xp = (theme.xp || 0) + earnedXp;
+        if (passed) {
+          theme.streak = (theme.streak || 0) + 1;
+        }
 
         if (activeQuiz.stageId) {
-          const st = theme.stages.find(s => s.id === activeQuiz.stageId);
+          const stIdx = theme.stages.findIndex(s => s.id === activeQuiz.stageId);
+          const st = theme.stages[stIdx];
           if (st) {
+            const wasCompleted = st.completed;
             st.bestScore = Math.max(st.bestScore || 0, score);
-            if (passed) st.completed = true;
+            if (passed) {
+              st.completed = true;
+              if (!wasCompleted && theme.stages[stIdx + 1]) {
+                newlyUnlockedStageId = theme.stages[stIdx + 1].id;
+              }
+            }
           }
         }
         if (activeQuiz.mockId) {
@@ -2533,24 +2830,44 @@
         if (activeTab === 'mybook') renderMybookView();
         if (activeTab === 'mock') renderMockView();
 
+        if (passed) {
+          playSound('clear');
+          triggerConfetti();
+        }
+
         openModal(`
           <div class="space-y-5">
             <div class="flex items-center justify-between">
-              <h3 class="text-lg font-extrabold">演習結果</h3>
-              <button type="button" data-action="close-modal" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold app-subtle cursor-pointer nowrap">閉じる</button>
+              <h3 class="text-lg font-extrabold">${passed ? 'ステージクリア！' : '演習完了'}</h3>
+              <button type="button" data-action="close-modal" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold app-subtle cursor-pointer nowrap">マップへ戻る</button>
             </div>
 
-            <div class="p-6 rounded-[22px] text-center border ${
-              passed ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-amber-500/10 border-amber-500/30'
+            <div class="p-6 rounded-[24px] text-center border relative overflow-hidden ${
+              passed ? 'bg-amber-500/12 border-amber-500/35' : 'app-subtle/50 app-border'
             }">
-              <span class="text-xs font-extrabold ${passed ? 'text-emerald-600' : 'text-amber-600'} nowrap">
+              <div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center shadow-md ${
+                passed ? 'duo-node-cleared' : 'accent-btn'
+              }">
+                ${passed
+                  ? `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`
+                  : `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`}
+              </div>
+
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                passed ? 'bg-amber-500/20 text-amber-700' : 'accent-soft-pill'
+              } nowrap">
                 ${passed ? `合格ライン ${theme.targetScore}% 突破` : `目標 ${theme.targetScore}% まであと少し`}
               </span>
-              <div class="text-4xl font-extrabold my-1.5">${score}%</div>
-              <p class="text-xs font-bold app-muted nowrap">${correct} / ${activeQuiz.questions.length} 問正解</p>
+
+              <div id="result-score-counter" class="text-4xl sm:text-5xl font-extrabold my-2 tabular-nums">0%</div>
+
+              <div class="flex items-center justify-center gap-2 mt-2">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold accent-btn nowrap">+${earnedXp} XP 獲得</span>
+                ${activeQuiz.maxCombo >= 2 ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-600 nowrap">最大 ${activeQuiz.maxCombo} 連続正解</span>` : ''}
+              </div>
             </div>
 
-            <div class="space-y-3 max-h-[46vh] overflow-y-auto pr-1">
+            <div class="space-y-3 max-h-[42vh] overflow-y-auto pr-1">
               ${activeQuiz.questions.map((q, i) => {
                 const isOk = activeQuiz.answers[i] === q.answerIndex;
                 return `
@@ -2566,6 +2883,22 @@
             </div>
           </div>
         `);
+
+        // スコア高速カウントアップ演出
+        const counterEl = document.getElementById('result-score-counter');
+        if (counterEl) {
+          let cur = 0;
+          const stepVal = Math.max(1, Math.ceil(score / 22));
+          const timer = setInterval(() => {
+            cur += stepVal;
+            if (cur >= score) {
+              counterEl.textContent = `${score}%`;
+              clearInterval(timer);
+            } else {
+              counterEl.textContent = `${cur}%`;
+            }
+          }, 24);
+        }
       }
 
       function renderQuizModal() {
@@ -2657,10 +2990,15 @@
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-3">
               <button type="button" data-action="close-modal" class="px-3 py-1 rounded-full text-xs font-extrabold app-subtle cursor-pointer nowrap">中断</button>
-              <div class="flex-1 h-2.5 app-subtle rounded-full overflow-hidden">
+              <div class="flex-1 h-3 app-subtle rounded-full overflow-hidden">
                 <div class="h-full accent-btn rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
+                ${s.combo >= 2 ? `
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-600 combo-badge-anim nowrap">
+                    ${s.combo} COMBO!
+                  </span>
+                ` : ''}
                 <button type="button" data-action="toggle-star" data-qid="${origQ.id}"
                   class="px-2.5 py-1 rounded-full text-xs font-extrabold border nowrap inline-flex items-center gap-1 ${origQ.starred ? 'border-amber-500 bg-amber-500/15 text-amber-600' : 'app-border app-muted'} cursor-pointer">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${origQ.starred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
@@ -2700,7 +3038,9 @@
             ${s.revealed ? `
               <div class="p-4 rounded-2xl border ${s.selectedChoice === q.answerIndex ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'} space-y-1.5 text-xs">
                 <div class="font-extrabold text-sm ${s.selectedChoice === q.answerIndex ? 'text-emerald-600' : 'text-rose-600'}">
-                  ${s.selectedChoice === q.answerIndex ? '正解です' : `不正解（正解: ${q.answerIndex + 1}番）`}
+                  ${s.selectedChoice === q.answerIndex
+                    ? (s.combo >= 2 ? `正解です！（${s.combo}連続正解中）` : '正解です！')
+                    : `不正解（正解: ${q.answerIndex + 1}番）`}
                 </div>
                 <p><strong>根拠:</strong> ${escapeHtml(q.reasoning)}</p>
                 <p class="app-muted"><strong>ひっかけ:</strong> ${escapeHtml(q.distractorNote || '')}</p>
@@ -2796,7 +3136,7 @@
                   }">
                   <div class="min-w-0">
                     <div class="text-sm font-extrabold truncate">${escapeHtml(t.name)}</div>
-                    <div class="text-xs app-muted nowrap">目標 ${t.targetScore}% • ${t.questions.length}問</div>
+                    <div class="text-xs app-muted nowrap">目標 ${t.targetScore}% • ${t.questions.length}問 • ${t.xp || 0} XP</div>
                   </div>
                   ${t.id === theme.id ? `<span class="text-xs font-extrabold nowrap">選択中</span>` : ''}
                 </button>
@@ -2972,6 +3312,7 @@
           const q = theme.questions.find(item => item.id === actEl.dataset.qid);
           if (q) {
             q.missed = (action === 'fc-rate-missed');
+            if (!q.missed) playSound('correct');
             saveState();
             renderHeader();
             fcIndex++;
@@ -3019,8 +3360,15 @@
         if (action === 'step-check' && activeQuiz && activeQuiz.selectedChoice !== null) {
           activeQuiz.revealed = true;
           activeQuiz.answers[activeQuiz.index] = activeQuiz.selectedChoice;
-          if (activeQuiz.selectedChoice !== activeQuiz.questions[activeQuiz.index].answerIndex) {
+          const isCorrect = activeQuiz.selectedChoice === activeQuiz.questions[activeQuiz.index].answerIndex;
+          if (isCorrect) {
+            activeQuiz.combo = (activeQuiz.combo || 0) + 1;
+            activeQuiz.maxCombo = Math.max(activeQuiz.maxCombo || 0, activeQuiz.combo);
+            playSound('correct');
+          } else {
+            activeQuiz.combo = 0;
             activeQuiz.hearts = Math.max(0, activeQuiz.hearts - 1);
+            playSound('wrong');
           }
           renderQuizModal();
         }
@@ -3092,7 +3440,7 @@
           const targetScore = Math.min(100, Math.max(50, Number(fd.get('targetScore')) || 80));
           const id = `theme-${Date.now()}`;
           state.themes.push({
-            id, name, targetScore,
+            id, name, targetScore, xp: 0, streak: 0,
             stages: [], documents: [], prepNotes: [], questions: [], pastExams: [], mockExams: []
           });
           state.activeThemeId = id;
@@ -3109,6 +3457,14 @@
         if (e.target.id === 'input-doc-content') {
           updateHighlightPreviewUI(pendingUpload.highlights);
         }
+      });
+
+      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+        state.soundEnabled = state.soundEnabled === false ? true : false;
+        saveState();
+        applyThemeVisuals();
+        if (state.soundEnabled) playSound('correct');
+        showToast(state.soundEnabled ? '効果音をオンにしました' : '効果音をミュートしました');
       });
 
       document.getElementById('btn-toggle-redsheet').addEventListener('click', () => {
